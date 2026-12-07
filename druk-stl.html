@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Друк за вашим STL — 3D-МАЙСТЕРНЯ</title>
+<meta name="description" content="Завантажте STL-файл і дізнайтеся вартість 3D-друку за секунди: вага, час і ціна.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="stl">
+<div id="header"></div>
+<main>
+  <div class="page-head">
+    <div class="container">
+      <div class="breadcrumbs"><a href="index.html">Головна</a> / Друк за STL</div>
+      <span class="eyebrow">Калькулятор</span>
+      <h1 style="margin-top:.4rem">Дізнайтеся ціну друку</h1>
+      <p style="max-width:62ch;margin:0">Завантажте модель — порахуємо об'єм, вагу пластику, час друку та вартість. Файл нікому не передається і зберігається лише для розрахунку.</p>
+    </div>
+  </div>
+
+  <div class="container" style="padding-bottom:70px">
+    <div class="calc-wrap">
+      <div>
+        <div class="dropzone" id="dropzone">
+          <div id="dzBigIcon"></div>
+          <div class="dz-title">Перетягніть STL сюди</div>
+          <div class="dz-hint">або натисніть, щоб вибрати · .STL / .3MF / .OBJ · до 100 МБ</div>
+          <input type="file" id="fileInput" accept=".stl,.3mf,.obj">
+        </div>
+
+        <div class="file-info hidden" id="fileInfo">
+          <div class="fi-icon" id="fiIcon"></div>
+          <div style="min-width:0">
+            <div class="fi-name" id="fiName">model.stl</div>
+            <div class="fi-sub" id="fiSub">—</div>
+          </div>
+          <button class="fi-remove" id="fiRemove" title="Видалити">✕</button>
+        </div>
+
+        <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:24px" id="stlWhy">
+          <div class="feature"><div id="w1"></div><h3>Точний об'єм</h3><p>Читаємо геометрію файлу, а не «на око».</p></div>
+          <div class="feature"><div id="w2"></div><h3>Чесна ціна</h3><p>Пластик + станок + робота, без сюрпризів.</p></div>
+        </div>
+
+        <div class="info-card" style="margin-top:24px">
+          <h3>Як ми рахуємо</h3>
+          <ul>
+            <li>Пластик: <b class="gold">700 ₴ / кг</b> + 15% на підтримки та брак</li>
+            <li>Мінімальна націнка — <b class="gold">×4</b> на пластик</li>
+            <li>Друк на Bambu Lab A1, робоча зона 256×256×256 мм</li>
+            <li>Готовність 1–2 дні, доставка Новою Поштою</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="calc-panel">
+        <h3>Розрахунок</h3>
+
+        <div class="calc-empty" id="calcEmpty">
+          Завантажте файл, щоб побачити<br>вагу, час і ціну друку.
+        </div>
+
+        <div id="calcResults" class="hidden">
+          <div class="field" style="margin-bottom:.7rem">
+            <label for="materialSelect">Матеріал</label>
+            <select class="calc-select" id="materialSelect">
+              <option value="PLA">PLA — стандарт, матовий</option>
+              <option value="PETG">PETG — міцніший, глянець</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:1rem">
+            <label for="infillSelect">Заповнення</label>
+            <select class="calc-select" id="infillSelect">
+              <option value="0.15">15% — стандарт</option>
+              <option value="0.25">25% — міцніше</option>
+              <option value="0.5">50% — дуже міцно</option>
+              <option value="1">100% — суцільне</option>
+            </select>
+          </div>
+
+          <div class="calc-row"><span>Об'єм</span><b id="rVolume">—</b></div>
+          <div class="calc-row"><span>Розмір</span><b id="rSize">—</b></div>
+          <div class="calc-row"><span>Вага пластику</span><b id="rWeight">—</b></div>
+          <div class="calc-row"><span>Час друку</span><b id="rTime">—</b></div>
+          <div class="meter"><i id="rMeter"></i></div>
+
+          <div class="calc-row"><span>Пластик</span><b id="rPlastic">—</b></div>
+          <div class="calc-row"><span>Станок + робота</span><b id="rMachine">—</b></div>
+          <div class="calc-row total"><span>Ціна</span><b id="rPrice">—</b></div>
+
+          <div class="calc-notice" id="rNotice"></div>
+
+          <button class="btn btn-primary btn-block" id="addStlBtn" style="margin-top:16px" disabled>Оформити друк</button>
+          <p class="small muted" style="margin:.8rem 0 0;text-align:center">Орієнтовна ціна. Точну підтвердимо після перевірки моделі.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<div id="footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/stl.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('dzBigIcon').innerHTML = icon('upload');
+    document.getElementById('fiIcon').innerHTML = icon('layer');
+    document.getElementById('w1').innerHTML = icon('layer');
+    document.getElementById('w2').innerHTML = icon('shield');
+  });
+</script>
+</body>
+</html>

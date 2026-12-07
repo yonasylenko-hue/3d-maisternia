@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оформлення замовлення — 3D-МАЙСТЕРНЯ</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="checkout">
+<div id="header"></div>
+<main style="padding:32px 0 60px">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Головна</a> / <a href="catalog.html">Каталог</a> / Оформлення</div>
+    <h1 style="margin:.3rem 0 1.6rem">Оформлення замовлення</h1>
+
+    <div class="checkout" id="checkoutRoot">
+      <div>
+        <div class="steps">
+          <div class="step-ind"><span class="n">1</span> Контакти</div>
+          <div class="step-ind"><span class="n">2</span> Доставка</div>
+          <div class="step-ind"><span class="n">3</span> Оплата</div>
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="step-pane active">
+          <div class="field">
+            <label for="contactName">Ім'я та прізвище</label>
+            <input id="contactName" type="text" placeholder="Олена Ковальчук" autocomplete="name">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="contactPhone">Телефон</label>
+              <input id="contactPhone" type="tel" placeholder="+380 __ ___ __ __" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="contactEmail">Email або Telegram</label>
+              <input id="contactEmail" type="text" placeholder="для підтвердження" autocomplete="email">
+            </div>
+          </div>
+          <button class="btn btn-primary" id="toStep2">Далі →</button>
+          <p class="small muted" style="margin-top:1rem">Натискаючи «Далі», ви погоджуєтесь з умовами обробки персональних даних.</p>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-pane">
+          <h3 style="font-size:1rem;margin-bottom:1rem">Спосіб отримання</h3>
+          <div class="pay-options">
+            <label class="pay-opt selected" data-delivery="np">
+              <input type="radio" name="delivery" checked>
+              <div>
+                <div class="po-title">Нова Пошта</div>
+                <div class="po-sub">Відділення або поштомат · 1–2 дні</div>
+              </div>
+            </label>
+            <label class="pay-opt" data-delivery="pickup">
+              <input type="radio" name="delivery">
+              <div>
+                <div class="po-title">Самовивіз</div>
+                <div class="po-sub">За домовленістю · безкоштовно</div>
+              </div>
+            </label>
+          </div>
+
+          <div id="npFields">
+            <div class="field" id="cityField">
+              <label for="cityInput">Місто</label>
+              <input id="cityInput" type="text" placeholder="Почніть вводити місто" autocomplete="off">
+              <div class="autocomplete" id="cityList"></div>
+            </div>
+            <div class="field" id="branchField">
+              <label for="branchInput">Відділення або поштомат</label>
+              <input id="branchInput" type="text" placeholder="Виберіть відділення" autocomplete="off">
+              <div class="autocomplete" id="branchList"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:1rem;margin-top:.5rem">
+            <button class="btn btn-ghost" id="back1">← Назад</button>
+            <button class="btn btn-primary" id="toStep3" style="flex:1">Далі →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-pane">
+          <h3 style="font-size:1rem;margin-bottom:1rem">Оплата</h3>
+          <div class="pay-options">
+            <label class="pay-opt selected" data-pay="card">
+              <input type="radio" name="pay" checked>
+              <div>
+                <div class="po-title">Оплатити карткою</div>
+                <div class="po-sub">Visa, Mastercard, Google Pay, Apple Pay</div>
+                <div class="pay-logos"><span>Visa</span><span>Mastercard</span><span>G Pay</span><span>Apple Pay</span></div>
+              </div>
+            </label>
+            <label class="pay-opt" data-pay="cod">
+              <input type="radio" name="pay">
+              <div>
+                <div class="po-title">Післяплата</div>
+                <div class="po-sub">Оплата при отриманні у відділенні Нової Пошти</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="calc-notice ok" style="display:block;margin-bottom:1rem">
+            Безпечна оплата. Дані картки не зберігаються на сайті.
+          </div>
+
+          <div style="display:flex;gap:1rem">
+            <button class="btn btn-ghost" id="back2">← Назад</button>
+            <button class="btn btn-primary" id="placeOrder" style="flex:1">Підтвердити замовлення</button>
+          </div>
+          <p class="small muted" style="margin-top:1rem">Після підтвердження ми зв'яжемося з вами протягом години в робочий час.</p>
+        </div>
+      </div>
+
+      <!-- SUMMARY -->
+      <aside class="summary">
+        <h3>Ваше замовлення</h3>
+        <div id="summaryItems"></div>
+        <div class="sum-row" style="margin-top:.8rem"><span>Товари</span><span id="sumSubtotal">—</span></div>
+        <div class="sum-row"><span>Доставка</span><span id="sumShipping">—</span></div>
+        <div class="free-hint" id="freeHint"></div>
+        <div class="sum-row total"><span>Разом</span><b id="sumTotal">—</b></div>
+        <p class="small muted" style="margin-top:1rem">Доставка безкоштовна при оплаті карткою від 1500 ₴.</p>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<!-- SUCCESS -->
+<div class="modal-backdrop" id="successModal">
+  <div class="modal">
+    <div class="ok-icon" id="okIcon"></div>
+    <h3>Замовлення прийнято!</h3>
+    <div class="order-num" id="orderNum">MST-000000</div>
+    <p id="payNote">Дякуємо!</p>
+    <p class="small muted">Ми напишемо вам у Telegram або зателефонуємо, щоб підтвердити деталі.</p>
+    <a class="btn btn-primary btn-block" href="index.html" style="margin-top:1rem">На головну</a>
+  </div>
+</div>
+
+<div id="footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('okIcon').innerHTML = icon('check');
+  });
+</script>
+</body>
+</html>
