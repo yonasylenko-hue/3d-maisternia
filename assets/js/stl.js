@@ -151,8 +151,6 @@ function initStl() {
       `${geo.bbox.x.toFixed(0)} × ${geo.bbox.y.toFixed(0)} × ${geo.bbox.z.toFixed(0)} мм`;
     document.getElementById('rWeight').textContent = `${Math.round(r.grams)} г`;
     document.getElementById('rTime').textContent = fmtTime(r.hours);
-    document.getElementById('rPlastic').textContent = money(r.plastic * SHOP.markup);
-    document.getElementById('rMachine').textContent = money(r.machine + r.extras);
     document.getElementById('rPrice').textContent = money(r.price);
 
     const maxDim = Math.max(geo.bbox.x, geo.bbox.y, geo.bbox.z);

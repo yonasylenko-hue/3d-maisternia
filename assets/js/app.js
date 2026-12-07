@@ -1,6 +1,6 @@
-/* ===== 3D-МАЙСТЕРНЯ — логіка прототипу ===== */
+/* ===== Asti3D — логіка прототипу ===== */
 
-const IMG_V = '?v=2';
+const IMG_V = '?v=3';
 
 const ICONS = {
   sparkle: '<path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/>',
@@ -89,8 +89,8 @@ function renderHeader() {
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="index.html">
-        <span class="logo-mark">3D</span>
-        <span>МАЙСТЕРНЯ<small>Друк · НР 2027</small></span>
+        <span class="logo-mark">A</span>
+        <span>Asti3D<small>Друк · НР 2027</small></span>
       </a>
       <nav class="nav" id="nav">${links}</nav>
       <div class="header-actions">
@@ -113,7 +113,7 @@ function renderFooter() {
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <div class="footer-brand">3D-МАЙСТЕРНЯ</div>
+          <div class="footer-brand">Asti3D</div>
           <div class="footer-tagline">Bambu Lab A1 · НР 2027</div>
           <p>Авторські моделі, іменні речі та друк за вашим STL. Ручна робота, швидко і з гарантією.</p>
           <div class="pay-icons"><span>Visa</span><span>Mastercard</span><span>Google Pay</span><span>Apple Pay</span></div>
@@ -134,14 +134,13 @@ function renderFooter() {
         </div>
         <div class="footer-col">
           <h4>Контакти</h4>
-          <a href="tel:+380000000000">+380 00 000 00 00</a>
-          <a href="https://t.me/">Telegram</a>
-          <a href="https://instagram.com/">Instagram</a>
+          <a href="tel:+380689723635">+380 68 972 36 35</a>
+          <a href="https://t.me/astinegor">@astinegor</a>
           <p>Пн–Сб, 10:00–19:00</p>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 3D-МАЙСТЕРНЯ · прототип, ціни демонстраційні</span>
+        <span>© 2026 Asti3D · прототип, ціни демонстраційні</span>
         <span>Зроблено в Україні</span>
       </div>
     </div>
@@ -239,7 +238,7 @@ function initProduct() {
   if (!root) return;
   const id = new URLSearchParams(location.search).get('id');
   const p = PRODUCTS.find(x => x.id === id) || PRODUCTS[0];
-  document.title = `${p.title} — 3D-МАЙСТЕРНЯ`;
+  document.title = `${p.title} — Asti3D`;
   root.innerHTML = `
     <div class="breadcrumbs"><a href="index.html">Головна</a> / <a href="catalog.html">Каталог</a> / <a href="catalog.html?cat=${p.cat}">${catLabel(p.cat)}</a> / ${p.title}</div>
     <div class="product">

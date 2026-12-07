@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Друк за вашим STL — 3D-МАЙСТЕРНЯ</title>
+<title>Друк за вашим STL — Asti3D</title>
 <meta name="description" content="Завантажте STL-файл і дізнайтеся вартість 3D-друку за секунди: вага, час і ціна.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -41,17 +41,7 @@
 
         <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:24px" id="stlWhy">
           <div class="feature"><div id="w1"></div><h3>Точний об'єм</h3><p>Читаємо геометрію файлу, а не «на око».</p></div>
-          <div class="feature"><div id="w2"></div><h3>Чесна ціна</h3><p>Пластик + станок + робота, без сюрпризів.</p></div>
-        </div>
-
-        <div class="info-card" style="margin-top:24px">
-          <h3>Як ми рахуємо</h3>
-          <ul>
-            <li>Пластик: <b class="gold">700 ₴ / кг</b> + 15% на підтримки та брак</li>
-            <li>Мінімальна націнка — <b class="gold">×4</b> на пластик</li>
-            <li>Друк на Bambu Lab A1, робоча зона 256×256×256 мм</li>
-            <li>Готовність 1–2 дні, доставка Новою Поштою</li>
-          </ul>
+          <div class="feature"><div id="w2"></div><h3>Ціна без сюрпризів</h3><p>Фіксуємо вартість до початку друку.</p></div>
         </div>
       </div>
 
@@ -82,12 +72,10 @@
 
           <div class="calc-row"><span>Об'єм</span><b id="rVolume">—</b></div>
           <div class="calc-row"><span>Розмір</span><b id="rSize">—</b></div>
-          <div class="calc-row"><span>Вага пластику</span><b id="rWeight">—</b></div>
+          <div class="calc-row"><span>Вага</span><b id="rWeight">—</b></div>
           <div class="calc-row"><span>Час друку</span><b id="rTime">—</b></div>
           <div class="meter"><i id="rMeter"></i></div>
 
-          <div class="calc-row"><span>Пластик</span><b id="rPlastic">—</b></div>
-          <div class="calc-row"><span>Станок + робота</span><b id="rMachine">—</b></div>
           <div class="calc-row total"><span>Ціна</span><b id="rPrice">—</b></div>
 
           <div class="calc-notice" id="rNotice"></div>
