@@ -1,5 +1,7 @@
 /* ===== 3D-МАЙСТЕРНЯ — логіка прототипу ===== */
 
+const IMG_V = '?v=2';
+
 const ICONS = {
   sparkle: '<path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/>',
   goat: '<path d="M8.2 9.6C6.2 8.6 5 6.2 6 4.3c1.5 1.4 2.6 2.2 3.8 2.9"/><path d="M15.8 9.6c2-.9 3.2-3.4 2.2-5.3-1.5 1.4-2.6 2.2-3.8 2.9"/><path d="M7.9 11.2C5.7 11.4 3.8 12.4 3.6 14.3c1.9.7 3.6.2 4.6-1"/><path d="M16.1 11.2c2.2.2 4.1 1.2 4.3 3.1-1.9.7-3.6.2-4.6-1"/><ellipse cx="12" cy="13.2" rx="4.1" ry="5"/><path d="M10.4 12.4h.01M13.6 12.4h.01"/><path d="M12 18.3v1.9M10.7 20.4l1.3 1.1 1.3-1.1"/>',
@@ -152,7 +154,7 @@ function productCard(p) {
   <article class="card">
     <a class="card-media" href="product.html?id=${p.id}">
       ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ''}
-      ${p.img ? `<img src="assets/img/${p.img}" alt="${p.title}" loading="lazy">` : icon(p.icon)}
+      ${p.img ? `<img src="assets/img/${p.img}${IMG_V}" alt="${p.title}" loading="lazy">` : icon(p.icon)}
     </a>
     <div class="card-body">
       <span class="card-cat">${catLabel(p.cat)}</span>
@@ -242,7 +244,7 @@ function initProduct() {
     <div class="breadcrumbs"><a href="index.html">Головна</a> / <a href="catalog.html">Каталог</a> / <a href="catalog.html?cat=${p.cat}">${catLabel(p.cat)}</a> / ${p.title}</div>
     <div class="product">
       <div class="product-gallery">
-        <div class="product-visual">${p.img ? `<img src="assets/img/${p.img}" alt="${p.title}">` : icon(p.icon)}</div>
+        <div class="product-visual">${p.img ? `<img src="assets/img/${p.img}${IMG_V}" alt="${p.title}">` : icon(p.icon)}</div>
         <div class="features" style="grid-template-columns:repeat(3,1fr);margin-top:16px">
           <div class="feature" style="padding:16px">${icon('truck')}<h3 style="font-size:.82rem">Доставка</h3><p style="font-size:.76rem">Нова Пошта 1–2 дні</p></div>
           <div class="feature" style="padding:16px">${icon('shield')}<h3 style="font-size:.82rem">Гарантія</h3><p style="font-size:.76rem">Брак — переробимо</p></div>
@@ -325,7 +327,7 @@ function initCheckout() {
       const p = PRODUCTS.find(x => x.id === i.id);
       if (!p) return '';
       return `<div class="sum-item">
-        <div class="si-thumb">${p.img ? `<img src="assets/img/${p.img}" alt="">` : icon(p.icon)}</div>
+        <div class="si-thumb">${p.img ? `<img src="assets/img/${p.img}${IMG_V}" alt="">` : icon(p.icon)}</div>
         <div><div class="si-name">${p.title}</div><div class="small muted">${i.qty} шт</div></div>
         <div class="si-price">${money(p.price * i.qty)}</div>
       </div>`;
